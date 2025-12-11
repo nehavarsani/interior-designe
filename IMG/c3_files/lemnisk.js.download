@@ -1,0 +1,15 @@
+const blackListedUrlsForLemnisk = [/^\/oembed/, /^\/(in|sg)\/widget\/lead-form/]
+window = window || {};
+if (window && window.location.pathname) {
+    const isLemniskBlackListed = blackListedUrlsForLemnisk.find(function(pattern) {
+        return pattern.test(window.location.pathname);
+    });
+	if (!!!isLemniskBlackListed) {
+        var a = document.createElement("script");
+        a.type = "text/javascript";
+        a.async = !0;
+        a.src = "//cdn25.lemnisk.co/ssp/st/6081.js";
+        var b = document.getElementsByTagName("script")[0];
+        b.parentNode.insertBefore(a, b);
+    }
+}

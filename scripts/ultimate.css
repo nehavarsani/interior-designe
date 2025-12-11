@@ -1,0 +1,145 @@
+/*--------------------------------------  Navigation bar and content area ---------------------------------------*/
+    
+aside.left-panel {
+            background-color: #ffffff;
+            box-shadow: 1px 1px 0px rgba(0, 0, 0, 0.05);
+            width: 250px;
+            position: fixed;
+            height: 100%;
+            top: 0px;
+            left: 0px;
+        }
+
+        /***** LOGO *****/
+        .logo { 
+            text-align: center;
+            background-color: #2f353f;
+            padding: 14px 10px 13px;
+            position: fixed;
+            right: 0;
+            left: 0;
+            width: 250px;
+            z-index: 99;
+        }
+
+        .menu-arrow {
+            position: absolute;
+            right: 20px;
+            font-family: 'Material-Design-Iconic-Font';
+            font-size: 16px;
+        }
+
+        .menu-arrow:before {
+            content: '\f2fb';
+        }
+
+        /******** Navigation *******/
+
+        .navigation {
+            margin: 112px 0px 20px;
+        }
+
+        .navigation ul li a {
+            display: block;
+            padding: 12px 25px;
+            color: #838F9A;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.4s;
+            font-weight: 400;
+        }
+
+        .navigation ul li:hover>a,
+        .navigation ul li.active:hover>a,
+        .navigation ul li.active>a {
+            color: #2F353F;
+            background: #E6EBEC;
+        }
+
+        .navigation ul li a i {
+            margin-right: 6px;
+            font-size: 20px;
+            width: 25px;
+            float: left;
+            line-height: 24px;
+        }
+
+        .navigation ul li a .nav-label {
+            vertical-align: middle;
+        }
+
+        /*** Sub Menu ***/
+        .navigation ul li ul {
+            display: none;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        .navigation ul li ul li a {
+            padding: 8px 25px 8px 55px;
+            color: #838F9A;
+            text-decoration: none;
+            white-space: nowrap;
+            font-size: 14px;
+            text-align: left;
+        }
+
+        .navigation ul li ul li a:hover {
+            color: black;
+        }
+
+        /******************** Top Header ****************/
+
+        header {
+            background-color: #2f353f;
+            box-shadow: 0 0px 8px 0 rgba(0, 0, 0, 0.06), 0 1px 0px 0 rgba(0, 0, 0, 0.02);
+            position: fixed;
+            top: 0;
+            left: 245px;
+            right: 0;
+            z-index: 999;
+            height: 76px;
+        }
+
+        header .navbar-default .navbar-nav>li>a {
+            background-color: transparent;
+            line-height: 30px;
+            color: #C3C9CE;
+        }
+
+        header .navbar-default .navbar-nav>li>a:hover {
+            color: #ffffff;
+        }
+
+        .dropdown .pro-menu i {
+            margin-right: 5px;
+        }
+
+        .dropdown .pro-menu a {
+            padding: 7px 20px !important;
+        }
+
+        .username {
+            font-size: 24px;
+            vertical-align: middle;
+            margin-left: 3px;
+        }
+
+        /***************** Content Area (right) ****************/
+
+        .content {
+            margin-left: 250px;
+        }
+
+        .content .container-fluid {
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        .wraper {
+            padding-top: 80px;
+            min-height: 550px;
+            padding-bottom: 70px;
+        }
+
+/* -------------------------------------------------------------------------------------------------------------- */

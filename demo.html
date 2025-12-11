@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Document</title>
+    <style>
+        .body {
+            font-family: garamond;
+            display: flex;
+            justify-content: center;
+        }
+        .timeline {
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .outer {
+            border-left: 2px solid rgb(16, 16, 72);
+        }
+        .card {
+            position: relative;
+            margin: 0 0 20px 20px;
+            padding: 10px;
+            background-color:rgb(236, 230, 230) ;
+            color: rgb(0, 0, 63);
+            border-radius: 8px;
+            max-width: 400px;
+        }
+        .info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .title {
+            color: orangered;
+            position: relative;
+        }
+        .title::before {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: white;
+            border-radius: 999px;
+            left: -39px;
+            border: 3px solid orangered;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <h2 style="font-family:  Bauer, Bodoni, seri;text-align: center;"><b
+                    style="color: red;font-weight: 1500;">|</b> Meet our founders</h2>
+            <br>
+            <hr><br>
+            <div class="col-sm-6" style="text-align: center;">
+                <img src="image/vs.jpg" style="width: 27%;border-radius: 100%;" alt="">
+                <h3>Vaidik Sutariya</h3>
+                <b style="font-family:garamond;">Co-founder and CEO <br>
+                    A dreamer and a chess master of the startup world,</b>
+                <p style="font-family:garamond;">
+                    Vaidik always keeps you guessing about his next
+                    move. With years of experience in leading worldwide product marketing functions and a deep knowledge
+                    of consumers, he uses his expertise to lead AV | Design`s.
+                    <br><br>
+                    Vaidik has worked as the Global Head of Product Marketing for the e-commerce team at Google. He
+                    completed his bachelors degree from IIT Kanpur and received his MBA from London Business School.
+                </p>
+            </div>
+            <div class="col-sm-6" style="text-align: center;">
+                <img src="image/pv.jpg" style="width: 27%;border-radius: 100%;" alt="">
+                <h3>Prit Varsani</h3>
+                <b style="font-family:garamond;">Co-founder and COO <br>
+                    With a mind that runs on logic and data,</b>
+                <p style="font-family:garamond;">
+                    Prit is the most inimitable problem solver you will ever meet. He brings his 12 years of
+                    experience in e-commerce, general management, internet technologies, product development and digital
+                    marketing to innovate technology at AV | Design`s.
+                    <br><br>
+                    Previously, Prit was a core team member and Vice President of Engineering at Myntra. He
+                    graduated from IIT Kanpur and holds an MBA from Indian School of Business, Hyderabad.
+                </p>
+            </div>
+        </div>
+        <br><br>
+    </div>   
+</body>
+</html>

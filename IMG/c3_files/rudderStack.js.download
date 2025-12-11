@@ -1,0 +1,15 @@
+const blackListedUrlsForRudderStack = [/^\/oembed/, /^\/(in|sg)\/widget\/lead-form/]
+window = window || {}
+if (window && window.location.pathname) {
+	const isRudderStackBlackListed = blackListedUrlsForRudderStack.find(function (pattern) {
+		return pattern.test(window.location.pathname)
+	})
+	if (!!!isRudderStackBlackListed) {
+		let a = document.createElement('script')
+		a.type = 'text/javascript'
+		a.async = !0
+		a.src = '//cdn.rudderlabs.com/v1.1/rudder-analytics.min.js'
+		let b = document.getElementsByTagName('script')[0]
+		b.parentNode.insertBefore(a, b)
+	}
+}

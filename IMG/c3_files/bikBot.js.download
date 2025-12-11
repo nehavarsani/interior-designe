@@ -1,0 +1,29 @@
+const blackListedUrlsForBik = [/^\/oembed/, /^\/(in|sg)\/widget\/lead-form/, /^\/in\/interiors\/commercial-interiors/, /^\/sg\/designs\/kitchen-designs\/smart-photo\/classic_style_galley_kitchen_design_sp_my_kt_0001/, /^\/sg\/designs\/kitchen-designs\/smart-photo\/park_one_kitchen_design_sp_my_kt_0001/]
+window = window || {}
+if (window && window.location && window.location.pathname) {
+	const isPathBlackListed = blackListedUrlsForBik.some(function(pattern) {
+    	return pattern.test(window.location.pathname);
+    });
+
+	if (!isPathBlackListed) {
+		const isSGPage = window.location.pathname.startsWith('/sg')
+		const isINPage = window.location.pathname.startsWith('/in')
+
+		let bikScriptSrc
+		if (isINPage) {
+			bikScriptSrc = 'https://bikapi.bikayi.app/dm/storeFrontScriptsApiFunctions-serveBikScripts/?store=livspace.com/in'
+		} else if (isSGPage) {
+			bikScriptSrc = 'https://bikapi.bikayi.app/dm/storeFrontScriptsApiFunctions-serveBikScripts/?store=livspace.com'
+		}
+			
+		if (bikScriptSrc) {
+			let a = document.createElement('script')
+			a.type = 'text/javascript'
+			a.defer = !0
+			a.id = 'bikScript'
+			a.src = bikScriptSrc
+			let b = document.getElementsByTagName('script')[0]
+			b.parentNode.insertBefore(a, b)
+		}
+	}
+}

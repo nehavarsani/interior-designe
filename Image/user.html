@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="JS/jquery-3.6.2.min.js"></script>
+    <title>Admin</title>
+
+    <style>
+        *
+        {
+            padding:0;
+            margin:0;
+            box-sizing:border-box;
+            font-family: Bauer, Bodoni, seri;
+            
+        }
+
+        header
+        {
+            background-color: #242424;
+            display: flex;
+            flex-direction: column;
+        }
+        ul
+        {
+            display: flex;
+            list-style: none;   
+            align-items: center;
+
+        }
+        .logo_ul
+        {
+            justify-content: space-between;
+            padding: .7rem;
+        }
+        li a
+        {
+            text-decoration: none;
+        }
+        .niche
+        {
+            color:#fff;
+            font-size: 1.9rem;
+            padding: 0 .7rem;  
+        }
+
+        .logout
+        {
+            border-radius:100%;
+            background-color: #ddd;
+            transition: .7s;
+        }
+
+        .logout:hover
+        {
+            background-color: #fff;
+        }
+
+        .nav_ul
+        {
+            justify-content: center;
+        }
+        .nav_ul li
+        {
+            padding: 0 1.5rem 1rem 1.5rem;
+        }
+        .nav_ul a
+        {
+            color: #ddd;
+            font-size: 1.5rem;   
+            font-family: system-ui;
+            font-variant: small-caps; 
+        }   
+        .usertbl
+        {
+            padding-top:2rem;
+        }
+        .usertbl table
+        {
+            text-align: center;
+            padding: .2rem;
+            font-size: 1.5rem;
+        }
+        .tblhead
+        {
+            border:2px solid black;
+            padding: 1rem;
+        }
+        tr td
+        {
+            padding: .7rem;
+            border : 2px solid black;
+            font-family: system-ui;
+        }
+        tr td button
+        {
+            font-family: system-ui;
+            font-size: 1.1rem;
+            color: #fff;
+            padding: .5rem;
+            border-radius: 10%;
+            border : none;
+        }
+        #edit
+        {
+            background-color: #01796F;
+            transition: .3s ease-in-out;
+
+        }
+        #edit:hover
+        {
+            background-color: #0a5751;
+            /* background-color: #193232; */
+        }
+
+        #del
+        {
+            background-color: #d9381e;
+            border-radius: 7%;
+            transition: .4s ease-in-out;
+        }
+        #del:hover
+        {
+            background-color: #9f3827;
+            /* transition: .6s ease-in-out; */
+        }
+        button:hover
+        {
+            cursor: pointer;
+        }
+        button a
+        {
+            color: #fff;
+            text-decoration: none;
+            /* padding: 1rem .5rem; */
+        }
+        .btn{
+            background-color: rgb(7, 7, 124);
+            color: #fff;
+            padding: 8px;
+            font-size: larger;
+            border-radius:4px;
+            margin-left: 90%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+    <nav>
+
+        <ul class="logo_ul">
+            <li style="display:flex;align-items:center;">
+                <img src="IMG/skyline1.png" alt="LOGO" width=40rem> <span class="niche">| AV</span>
+            </li>
+            <li class="end">
+                <a href="#"><img class="logout" src="IMG/Power.png" alt="" width=40rem></a>
+            </li>
+        </ul>
+
+        <ul class="nav_ul">
+            <li>
+                <a href="index.php">Dashboard</a>
+            </li>
+            <li>
+                <a href="user.php">Users</a>
+            </li>
+            <li>
+                <a href="listing.php">Listings</a>
+            </li>
+        </ul>
+    </nav>
+    </header>
+
+    <main> 
+        <div class="usertbl">
+            <table style="border:2px solid black;width:100%">
+                <tr>
+                    <th class="tblhead">No</th>
+                    <th class="tblhead">Username</th>
+                    <th class="tblhead">Fname</th>
+                    <th class="tblhead">Lname</th>
+                    <th class="tblhead">Edit</th>
+                    <th class="tblhead">Delete</th>
+                </tr>
+
+                <?php
+                    include 'connect.php';
+
+                    $qry="select * from user_master order by Id";
+                    $result=mysqli_query($con,$qry) or die("Failed");
+
+                    $i = 1;
+                    while ($row = mysqli_fetch_array( $result ))
+                    {
+                ?>
+                        <tr>
+                            <td>
+                                <?php echo $row[0];?>  
+                            </td>
+                            <td>
+                                <?php echo $row[1];?> 
+                            </td>
+                            <td>
+                                <?php echo $row[2];?> 
+                            </td>
+                            <td>
+                                <?php echo $row[3];?> 
+                            </td>
+                            <td>
+                                <button id="edit">
+                                <a href="edituser.php?id=<?php echo $row[0]; ?>"> EDIT </a>
+                                </button>
+                                
+                            </td>
+                            <td>
+                                <button class="del1" id="del">
+                                    <a class="del1" href="user.php?id=<?php echo $row[0]; ?>"> DELETE </a>
+                                </button>
+                            </td>
+                        </tr> 
+                        
+                <?php
+                    }
+                ?>
+
+            </table>
+            <br><br>
+            <button class="btn">
+                <a href="adduser.php"> Add New User </a>
+            </button>
+        </div>
+    </main>
+
+</body>
+</html>
+
+<script>
+        $(Document).ready(function()
+        {
+            $('.del1').click(function()
+            {
+                if (confirm("Are You Sure You Want To Delete this record?")) 
+                {
+                    <?php
+                        $qry="delete from user_master where Id = $_GET[id]";
+                        mysqli_query($con,$qry) or die("Deletion Failed");
+                    ?>
+                    alert("Record Deleted");
+                } 
+                else 
+                {
+                    alert("Cancelled");
+                }
+            })
+        })
+    </script>
